@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE ECE Learning Hub - Master Electronics & Communication Engineering</title>
+  <meta name="description" content="A comprehensive, beginner-friendly learning platform for GATE ECE aspirants. Quizzes, flashcards, mock exams, games, formula arena, mistake notebook, and weakness analytics.">
+  
+  <!-- Favicon placeholder (SVG data URI) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2300e5ff'/><text x='50' y='64' font-size='45' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23070e17'>E</text></svg>">
+  
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- ====================================================================
+         SIDEBAR NAVIGATION
+         ==================================================================== -->
+    <aside class="sidebar" id="appSidebar" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" id="brandLogoLink">
+          <div class="brand-icon-wrapper">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title" id="appBrandTitle">GATE ECE <span class="brand-badge">HUB</span></span>
+            <span class="brand-sub" id="appBrandTagline">ECE Learning Hub</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <span class="nav-section-label">Core Overview</span>
+        <a href="#dashboard" class="nav-item active" data-view="dashboard" id="nav-dashboard">
+          <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="#subjects" class="nav-item" data-view="subjects" id="nav-subjects">
+          <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
+          <span class="nav-label">Subject Explorer</span>
+        </a>
+
+        <span class="nav-section-label">Practice & Testing</span>
+        <a href="#quizzes" class="nav-item" data-view="quizzes" id="nav-quizzes">
+          <span class="nav-icon"><i class="fa-solid fa-circle-question"></i></span>
+          <span class="nav-label">Quiz Zone</span>
+        </a>
+        <a href="#mock-exam" class="nav-item" data-view="mock-exam" id="nav-mock-exam">
+          <span class="nav-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
+          <span class="nav-label">Mock Exam Centre</span>
+        </a>
+        <a href="#games" class="nav-item" data-view="games" id="nav-games">
+          <span class="nav-icon"><i class="fa-solid fa-gamepad"></i></span>
+          <span class="nav-label">ECE Game Arena</span>
+        </a>
+
+        <span class="nav-section-label">Smart Retention</span>
+        <a href="#flashcards" class="nav-item" data-view="flashcards" id="nav-flashcards">
+          <span class="nav-icon"><i class="fa-solid fa-layer-group"></i></span>
+          <span class="nav-label">Flashcard Studio</span>
+        </a>
+        <a href="#mistakes" class="nav-item" data-view="mistakes" id="nav-mistakes">
+          <span class="nav-icon"><i class="fa-solid fa-book-bookmark"></i></span>
+          <span class="nav-label">Mistake Notebook</span>
+          <span class="nav-badge danger" id="sidebarMistakeCount" style="display: none;">0</span>
+        </a>
+        <a href="#formulas" class="nav-item" data-view="formulas" id="nav-formulas">
+          <span class="nav-icon"><i class="fa-solid fa-square-root-variable"></i></span>
+          <span class="nav-label">Formula Arena</span>
+        </a>
+
+        <span class="nav-section-label">Intelligence & Analytics</span>
+        <a href="#weakness" class="nav-item" data-view="weakness" id="nav-weakness">
+          <span class="nav-icon"><i class="fa-solid fa-shield-halved"></i></span>
+          <span class="nav-label">Weakness Detector</span>
+        </a>
+        <a href="#revision" class="nav-item" data-view="revision" id="nav-revision">
+          <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
+          <span class="nav-label">Revision Scheduler</span>
+        </a>
+        <a href="#analytics" class="nav-item" data-view="analytics" id="nav-analytics">
+          <span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span>
+          <span class="nav-label">Progress & Analytics</span>
+        </a>
+        <a href="#settings" class="nav-item" data-view="settings" id="nav-settings">
+          <span class="nav-icon"><i class="fa-solid fa-gear"></i></span>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-quick-card">
+          <div class="user-avatar" id="sidebarUserAvatar">GA</div>
+          <div class="user-info">
+            <div class="user-name" id="sidebarUserName">GATE Aspirant</div>
+            <div class="user-streak-chip">
+              <i class="fa-solid fa-fire"></i>
+              <span id="sidebarStreakText">1 Day Streak</span>
+            </div>
+          </div>
+          <a href="#settings" class="btn-icon" title="Preferences" aria-label="Preferences">
+            <i class="fa-solid fa-sliders"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         MAIN VIEWPORT
+         ==================================================================== -->
+    <div class="main-wrapper">
+      
+      <!-- Sticky Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="page-breadcrumb">
+            <span>GATE ECE</span>
+            <i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--text-muted);"></i>
+            <span class="page-title-active" id="topbarPageTitle">Dashboard</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Daily Goal Progress Pill -->
+          <div class="stat-pill target" title="Daily Question Goal Progress">
+            <i class="fa-solid fa-bullseye"></i>
+            <span id="topbarGoalPill">0 / 15 Target</span>
+          </div>
+          
+          <!-- Study Streak Pill -->
+          <div class="stat-pill fire" title="Current Study Streak">
+            <i class="fa-solid fa-fire"></i>
+            <span id="topbarStreakPill">1 Day Streak</span>
+          </div>
+
+          <!-- Overall Accuracy Pill -->
+          <div class="stat-pill accuracy" title="Overall Accuracy Across Attempted Questions">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="topbarAccuracyPill">--% Accuracy</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Container -->
+      <main class="content-body" id="mainContent">
+
+        <!-- ================================================================
+             SECTION A: DASHBOARD VIEW
+             ================================================================ -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="dashboard-grid">
+            
+            <!-- Welcome Header Banner -->
+            <div class="welcome-banner">
+              <div class="welcome-content">
+                <span class="welcome-badge">
+                  <i class="fa-solid fa-compass"></i> Study Cycle: Learn &bull; Practise &bull; Master
+                </span>
+                <h1 class="welcome-title" id="dashWelcomeTitle">Welcome Back, GATE Aspirant!</h1>
+                <p class="welcome-sub" id="dashWelcomeSubtitle">
+                  Your personalized GATE ECE hub is ready. Track your true progress, eliminate technical doubts, and solve standard numericals with confidence.
+                </p>
+                <div class="welcome-actions">
+                  <a href="#quizzes" class="btn btn-primary" id="btnDashQuickQuiz">
+                    <i class="fa-solid fa-play"></i> Start Practice Quiz
+                  </a>
+                  <a href="#flashcards" class="btn btn-secondary">
+                    <i class="fa-solid fa-layer-group"></i> Quick Flashcards
+                  </a>
+                  <a href="#mock-exam" class="btn btn-outline-cyan">
+                    <i class="fa-solid fa-stopwatch"></i> Take Mock Exam
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Real Activity KPI Metric Cards -->
+            <div class="kpi-grid">
+              
+              <!-- Card 1: Questions Attempted -->
+              <div class="kpi-card">
+                <div class="kpi-card-header">
+                  <span class="kpi-title">Questions Attempted</span>
+                  <div class="kpi-icon-bubble cyan"><i class="fa-solid fa-pen-to-square"></i></div>
+                </div>
+                <div class="kpi-metric-row">
+                  <span class="kpi-value" id="kpiQuestionsAttempted">0</span>
+                  <span class="kpi-unit">total</span>
+                </div>
+                <div class="kpi-footer">
+                  <i class="fa-solid fa-calendar-day" style="color: var(--accent-cyan);"></i>
+                  <span id="kpiTodayCount">0 solved today</span>
+                </div>
+              </div>
+
+              <!-- Card 2: Quiz Accuracy -->
+              <div class="kpi-card">
+                <div class="kpi-card-header">
+                  <span class="kpi-title">Quiz Accuracy</span>
+                  <div class="kpi-icon-bubble green"><i class="fa-solid fa-bullseye"></i></div>
+                </div>
+                <div class="kpi-metric-row">
+                  <span class="kpi-value" id="kpiQuizAccuracy">0%</span>
+                  <span class="kpi-unit">success rate</span>
+                </div>
+                <div class="kpi-footer">
+                  <i class="fa-solid fa-circle-check" style="color: var(--success);"></i>
+                  <span id="kpiCorrectCount">0 correct answers</span>
+                </div>
+              </div>
+
+              <!-- Card 3: Daily Learning Goal -->
+              <div class="kpi-card">
+                <div class="kpi-card-header">
+                  <span class="kpi-title">Daily Goal Progress</span>
+                  <div class="kpi-icon-bubble blue"><i class="fa-solid fa-trophy"></i></div>
+                </div>
+                <div class="kpi-metric-row">
+                  <span class="kpi-value" id="kpiDailyProgress">0%</span>
+                  <span class="kpi-unit" id="kpiDailyRatio">0/15 questions</span>
+                </div>
+                <div class="progress-track" style="margin-top: 0.25rem;">
+                  <div class="progress-fill" id="kpiDailyProgressBar" style="width: 0%; background: var(--accent-cyan);"></div>
+                </div>
+              </div>
+
+              <!-- Card 4: Study Streak & Mistakes -->
+              <div class="kpi-card">
+                <div class="kpi-card-header">
+                  <span class="kpi-title">Streak & Retention</span>
+                  <div class="kpi-icon-bubble orange"><i class="fa-solid fa-fire"></i></div>
+                </div>
+                <div class="kpi-metric-row">
+                  <span class="kpi-value" id="kpiStreakDays">1</span>
+                  <span class="kpi-unit">day streak</span>
+                </div>
+                <div class="kpi-footer">
+                  <i class="fa-solid fa-book-bookmark" style="color: var(--warning);"></i>
+                  <span id="kpiMistakesPending">0 unresolved mistakes</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Two Columns: Subject Wise Progress & Recommendations/Recent -->
+            <div class="dash-two-cols">
+              
+              <!-- Column 1: Subject Progress List -->
+              <div class="card-panel">
+                <div class="card-panel-header">
+                  <h2 class="card-panel-title">
+                    <i class="fa-solid fa-layer-group" style="color: var(--accent-cyan);"></i>
+                    GATE ECE Subject-Wise Progress
+                  </h2>
+                  <a href="#subjects" class="card-panel-action">Explore All 10 &rarr;</a>
+                </div>
+                
+                <div class="subject-progress-list" id="dashSubjectList">
+                  <!-- Dynamically populated from GATE_SUBJECTS + Storage stats -->
+                </div>
+              </div>
+
+              <!-- Column 2: Personalised Recommendation & Recent Activity -->
+              <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                
+                <!-- Personalised Action Card (Rule-based recommendation engine) -->
+                <div class="recommendation-card" id="dashRecommendationCard">
+                  <div class="rec-header">
+                    <span class="rec-tag action" id="recBadge">Recommended Action</span>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);" id="recBasis">Rule-Based Analysis</span>
+                  </div>
+                  <h3 class="rec-title" id="recTitle">Begin with Engineering Mathematics or Network Theory</h3>
+                  <p class="rec-body" id="recBody">
+                    You have no active questions logged yet. High-weightage subjects like Network Theory and Linear Algebra build foundational confidence for GATE ECE.
+                  </p>
+                  <div>
+                    <a href="#quizzes" class="btn btn-sm btn-primary" id="recActionBtn">
+                      Start Diagnostic Quiz
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Revision Due Today Box -->
+                <div class="card-panel" style="padding: 1.25rem;">
+                  <div class="card-panel-header">
+                    <h3 class="card-panel-title" style="font-size: 0.95rem;">
+                      <i class="fa-solid fa-bell" style="color: var(--warning);"></i>
+                      Revision Queue Today
+                    </h3>
+                    <a href="#revision" class="card-panel-action">Manage &rarr;</a>
+                  </div>
+                  <div id="dashRevisionAlert">
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;" id="dashRevisionMsg">
+                      No cards or questions due for spaced repetition right now.
+                    </p>
+                    <a href="#flashcards" class="btn btn-sm btn-secondary">
+                      <i class="fa-solid fa-rotate"></i> Review Flashcards
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Recent Quizzes History -->
+                <div class="card-panel" style="padding: 1.25rem;">
+                  <div class="card-panel-header">
+                    <h3 class="card-panel-title" style="font-size: 0.95rem;">
+                      <i class="fa-solid fa-clock-rotate-left" style="color: var(--accent-blue-light);"></i>
+                      Recent Quiz Results
+                    </h3>
+                    <a href="#analytics" class="card-panel-action">View All &rarr;</a>
+                  </div>
+                  <div class="activity-list" id="dashRecentQuizzesList">
+                    <!-- Populated dynamically or empty state -->
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION B: SUBJECT EXPLORER (Placeholder container for Phase 2)
+             ================================================================ -->
+        <section id="view-subjects" class="view-section">
+          <div id="subjectsModuleRoot"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION C: QUIZ ZONE (Placeholder container for Phase 2)
+             ================================================================ -->
+        <section id="view-quizzes" class="view-section">
+          <div id="quizzesModuleRoot"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION D: FLASHCARD STUDIO (Phase 3)
+             ================================================================ -->
+        <section id="view-flashcards" class="view-section">
+          <div id="flashcardsModuleRoot"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION E: MOCK EXAM CENTRE (Phase 4)
+             ================================================================ -->
+        <section id="view-mock-exam" class="view-section">
+          <div id="mockExamModuleRoot"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION F: ECE GAME ARENA (Phase 5)
+             ================================================================ -->
+        <section id="view-games" class="view-section">
+          <div id="gamesModuleRoot"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION G: MISTAKE NOTEBOOK (Phase 3)
+             ================================================================ -->
+        <section id="view-mistakes" class="view-section">
+          <div id="mistakesModuleRoot"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION H: WEAKNESS DETECTOR (Phase 6)
+             ================================================================ -->
+        <section id="view-weakness" class="view-section">
+          <div id="weaknessModuleRoot"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION I: REVISION SCHEDULER (Phase 6)
+             ================================================================ -->
+        <section id="view-revision" class="view-section">
+          <div id="revisionModuleRoot"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION J: FORMULA ARENA (Phase 5)
+             ================================================================ -->
+        <section id="view-formulas" class="view-section">
+          <div id="formulasModuleRoot"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION K: PROGRESS & ANALYTICS (Phase 6)
+             ================================================================ -->
+        <section id="view-analytics" class="view-section">
+          <div id="analyticsModuleRoot"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION L: SETTINGS (Phase 1 functional foundation)
+             ================================================================ -->
+        <section id="view-settings" class="view-section">
+          <div class="card-panel" style="max-width: 800px; margin: 0 auto;">
+            <div class="card-panel-header">
+              <h2 class="card-panel-title">
+                <i class="fa-solid fa-gear" style="color: var(--accent-cyan);"></i>
+                Application & Aspirant Settings
+              </h2>
+            </div>
+            
+            <form id="settingsForm" style="display: flex; flex-direction: column; gap: 1.5rem;">
+              
+              <!-- Profile Settings -->
+              <div>
+                <h3 style="font-size: 1rem; color: #fff; margin-bottom: 0.75rem;">Aspirant Profile</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                  <div>
+                    <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.35rem;">
+                      Display Name
+                    </label>
+                    <input type="text" id="settingDisplayName" class="btn-secondary" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: var(--border-radius-sm); text-align: left;" placeholder="Enter your name" value="GATE Aspirant">
+                  </div>
+                  <div>
+                    <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.35rem;">
+                      Daily Question Goal
+                    </label>
+                    <input type="number" id="settingDailyGoal" min="5" max="100" class="btn-secondary" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: var(--border-radius-sm); text-align: left;" value="15">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Study Preferences -->
+              <div>
+                <h3 style="font-size: 1rem; color: #fff; margin-bottom: 0.75rem;">Practice Preferences</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                  <div>
+                    <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.35rem;">
+                      Preferred Quiz Session Length (Minutes)
+                    </label>
+                    <select id="settingSessionLen" class="btn-secondary" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: var(--border-radius-sm); text-align: left;">
+                      <option value="15">15 Minutes (Express)</option>
+                      <option value="30" selected>30 Minutes (Standard)</option>
+                      <option value="45">45 Minutes (Intensive)</option>
+                      <option value="60">60 Minutes (Full Length)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.35rem;">
+                      Quiz Feedback Mode
+                    </label>
+                    <select id="settingFeedbackMode" class="btn-secondary" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: var(--border-radius-sm); text-align: left;">
+                      <option value="immediate">Show Solution Immediately</option>
+                      <option value="end">Show Solution at End of Quiz</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Data Management -->
+              <div style="border-top: 1px solid var(--border-subtle); padding-top: 1.5rem;">
+                <h3 style="font-size: 1rem; color: #fff; margin-bottom: 0.5rem;">Data & Backup</h3>
+                <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                  All progress and mistake records are stored securely in your browser's localStorage. You can export a JSON backup file or restore your study session at any time.
+                </p>
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnExportData">
+                    <i class="fa-solid fa-download"></i> Export Progress JSON
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnImportData">
+                    <i class="fa-solid fa-upload"></i> Restore from JSON
+                  </button>
+                  <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                  <button type="button" class="btn btn-danger btn-sm" id="btnResetData">
+                    <i class="fa-solid fa-trash-can"></i> Reset All Progress
+                  </button>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary" id="btnSaveSettings">
+                  <i class="fa-solid fa-check"></i> Save Settings
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Generic Confirmation Modal -->
+    <div class="modal-overlay" id="confirmModalOverlay" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title" id="confirmModalTitle">Confirm Action</h3>
+          <button class="modal-close" id="confirmModalCloseBtn" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body" id="confirmModalBody">
+          Are you sure you want to proceed?
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" id="confirmModalCancelBtn">Cancel</button>
+          <button class="btn btn-danger btn-sm" id="confirmModalProceedBtn">Proceed</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="data/syllabus.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="data/flashcards.js"></script>
+  <script src="data/formulas.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/subjects.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/flashcards.js"></script>
+  <script src="js/mistakes.js"></script>
+  <script src="js/mock_exam.js"></script>
+  <script src="js/formulas.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

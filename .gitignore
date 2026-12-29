@@ -1,0 +1,33 @@
+# Dependency directories
+node_modules/
+package-lock.json
+
+# Environment variables & secrets (NEVER commit these)
+.env
+*.env
+backend/.env
+.env.local
+.env.*.local
+
+# Vercel local state
+.vercel/
+
+# Nested git repositories (excluded to avoid broken submodules)
+GATE-ECE-PLATFORM/
+gate-ece-learning-platform/
+YUKTHI/
+
+# Operating System files
+Thumbs.db
+.DS_Store
+*.log
+npm-debug.log*
+
+# IDE & Editor folders
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

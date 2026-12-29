@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE ECE Learning Hub - Student Dashboard</title>
+  <meta name="description" content="Beginner-friendly learning platform for Electronics and Communication Engineering students preparing for GATE.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2300e5ff'/><text x='50' y='64' font-size='45' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23070e17'>E</text></svg>">
+  
+  <!-- FontAwesome 6 Free CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Google Fonts: Outfit (Brand/Headings), Inter (UI/Body), JetBrains Mono (Math/Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Frontend Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Accessible Skip Link -->
+  <!-- Accessible Skip Link -->
+  <a href="#mainContent" class="skip-link" id="skipLink">Skip to main content</a>
+
+  <div class="app-container">
+    
+    <!-- ====================================================================
+         SIDEBAR NAVIGATION
+         ==================================================================== -->
+    <aside class="sidebar" id="appSidebar" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">GATE ECE <span class="brand-badge">HUB</span></span>
+            <span class="brand-sub">Learning Platform</span>
+          </div>
+        </div>
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close navigation sidebar">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Platform Modules">
+        <span class="nav-section-title">Overview</span>
+        <a href="#dashboard" class="nav-link active" id="navDashboard">
+          <span class="nav-link-content">
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </span>
+        </a>
+        <a href="#subjects" class="nav-link" id="navSubjects">
+          <span class="nav-link-content">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            <span>10 GATE Subjects</span>
+          </span>
+          <span class="nav-badge" id="sidebarSubjectCount">10</span>
+        </a>
+
+        <span class="nav-section-title">Practice</span>
+        <a href="#quizzes" class="nav-link" id="navQuizzes">
+          <span class="nav-link-content">
+            <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+            <span>Quiz Zone</span>
+          </span>
+          <span class="nav-badge" style="background: var(--accent-cyan); color: var(--bg-primary); font-weight: 700;">Live</span>
+        </a>
+
+        <span class="nav-section-title">Upcoming Modules</span>
+        <a href="#flashcards" class="nav-link nav-soon" data-feature="flashcards">
+          <span class="nav-link-content">
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Flashcards</span>
+          </span>
+        </a>
+        <a href="#mock-exam" class="nav-link nav-soon" data-feature="mock-exam">
+          <span class="nav-link-content">
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Mock Exams</span>
+          </span>
+        </a>
+        <a href="#games" class="nav-link nav-soon" data-feature="games">
+          <span class="nav-link-content">
+            <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+            <span>Learning Games</span>
+          </span>
+        </a>
+
+        <span class="nav-section-title">Retention & Settings</span>
+        <a href="#mistakes" class="nav-link nav-soon" data-feature="mistakes">
+          <span class="nav-link-content">
+            <i class="fa-solid fa-book-bookmark" aria-hidden="true"></i>
+            <span>Mistake Notebook</span>
+          </span>
+        </a>
+        <a href="#formulas" class="nav-link nav-soon" data-feature="formulas">
+          <span class="nav-link-content">
+            <i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>
+            <span>Formula Library</span>
+          </span>
+        </a>
+        <a href="#analytics" class="nav-link nav-soon" data-feature="analytics">
+          <span class="nav-link-content">
+            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+            <span>Progress Analytics</span>
+          </span>
+        </a>
+        <a href="#revision" class="nav-link nav-soon" data-feature="revision">
+          <span class="nav-link-content">
+            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+            <span>Revision Scheduler</span>
+          </span>
+        </a>
+        <a href="#settings" class="nav-link nav-soon" data-feature="settings">
+          <span class="nav-link-content">
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Settings</span>
+          </span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        GATE ECE Platform &bull; v1.0.0
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Backdrop Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         MAIN VIEWPORT
+         ==================================================================== -->
+    <div class="main-wrapper">
+      
+      <!-- Sticky Topbar with Live API / Database Health Monitor -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-toggle-btn" id="mobileToggleBtn" aria-label="Toggle navigation menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+          <div class="breadcrumb-label">
+            <a href="#dashboard" class="breadcrumb-link" id="breadcrumbHome" title="Return to Student Dashboard">GATE ECE</a> / <span class="breadcrumb-active" id="topbarTitle">Student Dashboard</span>
+          </div>
+        </div>
+
+        <div class="topbar-right" id="topbarRightContainer">
+          <!-- Interactive Live API / DB Diagnostics Status Pill -->
+          <button type="button" class="health-pill online" id="topbarHealthPill" aria-label="Live System Diagnostics" title="Click to view API &amp; Database health report">
+            <span class="pulse-dot" id="systemPulseDot" aria-hidden="true"></span>
+            <span id="topbarHealthText">System Operational</span>
+          </button>
+          <!-- Logged Out State -->
+          <div id="topbarLoggedOut" style="display: flex; gap: 0.5rem; align-items: center;">
+            <a href="#login" class="btn btn-secondary btn-sm" id="btnTopSignIn">
+              <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Sign In
+            </a>
+            <a href="#signup" class="btn btn-primary btn-sm" id="btnTopSignUp">
+              <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Sign Up
+            </a>
+          </div>
+
+          <!-- Logged In State with Account Menu -->
+          <div id="topbarLoggedIn" style="display: none; position: relative;">
+            <button class="user-profile-badge" id="userProfileBtn" aria-expanded="false" aria-haspopup="true">
+              <span class="user-avatar"><i class="fa-solid fa-circle-user" aria-hidden="true"></i></span>
+              <span class="user-name" id="topbarStudentName">Student</span>
+              <i class="fa-solid fa-chevron-down user-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="user-dropdown-menu" id="userDropdownMenu" style="display: none;">
+              <div class="user-dropdown-header">
+                <div class="user-dropdown-name" id="dropdownStudentName">Student Name</div>
+                <div class="user-dropdown-email" id="dropdownStudentEmail">student@example.com</div>
+              </div>
+              <div class="user-dropdown-divider"></div>
+              <a href="#dashboard" class="user-dropdown-item" id="dropdownDashboardLink">
+                <i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Dashboard
+              </a>
+              <a href="#quizzes" class="user-dropdown-item" id="dropdownQuizLink">
+                <i class="fa-solid fa-circle-question" aria-hidden="true"></i> Practice Quizzes
+              </a>
+              <div class="user-dropdown-divider"></div>
+              <button type="button" class="user-dropdown-item user-dropdown-logout" id="dropdownLogoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Container -->
+      <main class="content-body" id="mainContent">
+
+        <!-- ====================================================================
+             STUDENT AUTHENTICATION VIEW (SIGN IN / SIGN UP)
+             ==================================================================== -->
+        <div id="viewAuth" style="display: none;">
+          <div class="auth-wrapper">
+            <div class="auth-card">
+              
+              <!-- Brand Header -->
+              <div class="auth-header">
+                <div class="auth-icon-badge">
+                  <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                </div>
+                <h1 class="auth-title">GATE ECE Learning Hub</h1>
+                <p class="auth-subtitle">Sign in to unlock your personal dashboard, track quiz attempts, and record tricky problems.</p>
+              </div>
+
+              <!-- Auth Mode Switcher Tabs -->
+              <div class="auth-tabs" role="tablist">
+                <button type="button" class="auth-tab-btn active" id="tabSignInBtn" role="tab" aria-selected="true">
+                  <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Sign In
+                </button>
+                <button type="button" class="auth-tab-btn" id="tabSignUpBtn" role="tab" aria-selected="false">
+                  <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Create Account
+                </button>
+              </div>
+
+              <!-- Error & Alert Banner -->
+              <div class="auth-alert" id="authAlertBox" style="display: none;" role="alert">
+                <i class="fa-solid fa-circle-exclamation auth-alert-icon" id="authAlertIcon" aria-hidden="true"></i>
+                <span id="authAlertText">Error message</span>
+              </div>
+
+              <!-- SIGN IN FORM -->
+              <form id="formSignIn" class="auth-form" novalidate>
+                <div class="form-group">
+                  <label for="loginEmail" class="form-label">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i> Email Address
+                  </label>
+                  <input type="email" id="loginEmail" class="form-input" placeholder="student@example.com" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                  <label for="loginPassword" class="form-label">
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i> Password
+                  </label>
+                  <div class="input-password-wrapper">
+                    <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required autocomplete="current-password">
+                    <button type="button" class="btn-toggle-pw" id="toggleLoginPw" aria-label="Toggle password visibility">
+                      <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-submit-btn" id="btnSubmitLogin">
+                  <span class="btn-text"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Sign In to Dashboard</span>
+                  <div class="spinner spinner-btn" id="loginSpinner" style="display: none;" aria-hidden="true"></div>
+                </button>
+
+                <div class="auth-footer-prompt">
+                  <span>New to GATE ECE Learning Hub?</span>
+                  <a href="#signup" class="auth-link" id="linkSwitchToSignup">Create an account</a>
+                </div>
+              </form>
+
+              <!-- Guest Exploration Option -->
+              <div class="auth-guest-option">
+                <div class="auth-divider"><span>OR EXPLORE CURRICULUM</span></div>
+                <button type="button" class="btn btn-secondary auth-guest-btn" id="btnExploreGuest">
+                  <i class="fa-solid fa-compass" aria-hidden="true"></i> Browse 10 GATE Subjects &amp; Syllabus as Guest
+                </button>
+              </div>
+
+              <!-- SIGN UP FORM -->
+              <form id="formSignUp" class="auth-form" style="display: none;" novalidate>
+                <div class="form-group">
+                  <label for="signupName" class="form-label">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i> Full Name
+                  </label>
+                  <input type="text" id="signupName" class="form-input" placeholder="e.g. Aarav Sharma" required autocomplete="name">
+                </div>
+
+                <div class="form-group">
+                  <label for="signupEmail" class="form-label">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i> Email Address
+                  </label>
+                  <input type="email" id="signupEmail" class="form-input" placeholder="student@example.com" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                  <label for="signupPassword" class="form-label">
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i> Password (min 6 characters)
+                  </label>
+                  <div class="input-password-wrapper">
+                    <input type="password" id="signupPassword" class="form-input" placeholder="Create a secure password" minlength="6" required autocomplete="new-password">
+                    <button type="button" class="btn-toggle-pw" id="toggleSignupPw" aria-label="Toggle password visibility">
+                      <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="signupConfirmPassword" class="form-label">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Confirm Password
+                  </label>
+                  <div class="input-password-wrapper">
+                    <input type="password" id="signupConfirmPassword" class="form-input" placeholder="Confirm your password" minlength="6" required autocomplete="new-password">
+                    <button type="button" class="btn-toggle-pw" id="toggleSignupConfirmPw" aria-label="Toggle password visibility">
+                      <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <div id="signupPasswordMatchNotice" style="display: none; font-size: 0.8rem; margin-top: 0.35rem;" role="status"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-submit-btn" id="btnSubmitSignup">
+                  <span class="btn-text"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Create Student Account</span>
+                  <div class="spinner spinner-btn" id="signupSpinner" style="display: none;" aria-hidden="true"></div>
+                </button>
+
+                <div class="auth-footer-prompt">
+                  <span>Already registered?</span>
+                  <a href="#login" class="auth-link" id="linkSwitchToLogin">Sign in here</a>
+                </div>
+              </form>
+
+            </div>
+          </div>
+        </div> <!-- /viewAuth -->
+
+        <!-- DASHBOARD VIEW -->
+        <div id="viewDashboard">
+
+        <!-- 1. Welcoming Student Banner -->
+        <section class="welcome-banner" aria-labelledby="welcomeHeading">
+          <span class="welcome-badge">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> GATE ECE Aspirant Hub
+          </span>
+          <h1 class="welcome-title" id="welcomeHeading">Welcome to GATE ECE Learning Hub</h1>
+          <p class="welcome-text">
+            Master the official 10 syllabus areas for the Graduate Aptitude Test in Engineering. Explore subject weightages, start targeted practice drills in the Quiz Zone, and track your conceptual preparation.
+          </p>
+          <div class="welcome-stats-row">
+            <span class="welcome-stat-chip">
+              <i class="fa-solid fa-book-bookmark" style="color: var(--accent-cyan);" aria-hidden="true"></i>
+              <strong>10</strong> Official Subjects
+            </span>
+            <span class="welcome-stat-chip">
+              <i class="fa-solid fa-circle-question" style="color: var(--accent-blue-light);" aria-hidden="true"></i>
+              Practice Quiz Drills Active
+            </span>
+            <span class="welcome-stat-chip">
+              <i class="fa-solid fa-award" style="color: var(--success);" aria-hidden="true"></i>
+              Official GATE Negative Marking
+            </span>
+          </div>
+        </section>
+
+        <!-- Quick Actions Launchpad -->
+        <section class="quick-actions-bar" aria-label="Quick Actions Launchpad">
+          <div class="quick-actions-grid">
+            <a href="#quizzes" class="quick-action-card" id="qaQuizDrill">
+              <div class="quick-action-icon" style="background: rgba(0, 229, 255, 0.12); color: var(--accent-cyan); border: 1px solid rgba(0, 229, 255, 0.3);">
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              </div>
+              <div class="quick-action-info">
+                <span class="quick-action-title">Start Practice Drill</span>
+                <span class="quick-action-desc">Authentic MCQs with official GATE negative marking</span>
+              </div>
+            </a>
+
+            <a href="#subjects" class="quick-action-card" id="qaBrowseSyllabus">
+              <div class="quick-action-icon" style="background: rgba(56, 189, 248, 0.12); color: var(--accent-blue-light); border: 1px solid rgba(56, 189, 248, 0.3);">
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+              </div>
+              <div class="quick-action-info">
+                <span class="quick-action-title">10 GATE Subjects</span>
+                <span class="quick-action-desc">Weightages &amp; comprehensive topic breakdowns</span>
+              </div>
+            </a>
+
+            <button type="button" class="quick-action-card" id="qaMarkingRules">
+              <div class="quick-action-icon" style="background: rgba(16, 185, 129, 0.12); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.3);">
+                <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+              </div>
+              <div class="quick-action-info">
+                <span class="quick-action-title">Marking Scheme</span>
+                <span class="quick-action-desc">+1/+2 Marks, -1/3 MCQ penalty, 0 for NAT</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. The Ten GATE ECE Subjects Section -->
+        <section aria-labelledby="subjectsSectionHeading" id="subjectsSection">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" id="subjectsSectionHeading">
+                <i class="fa-solid fa-layer-group" style="color: var(--accent-cyan);" aria-hidden="true"></i>
+                Official GATE ECE Subjects (10 Core Areas)
+              </h2>
+              <p class="section-sub">
+                Official curriculum areas with standard GATE weightages. Click any subject card to inspect its syllabus breakdown.
+              </p>
+            </div>
+
+            <!-- Subject Search Bar -->
+            <div>
+              <div class="subject-search-wrapper">
+                <label for="subjectSearchInput" class="visually-hidden" style="display: none;">Search subjects</label>
+                <i class="fa-solid fa-magnifying-glass subject-search-icon" aria-hidden="true"></i>
+                <input type="text" id="subjectSearchInput" class="subject-search-input" placeholder="Filter 10 subjects (e.g. Signals, Math)..." aria-label="Filter GATE subjects">
+                <button type="button" id="btnClearSubjectSearch" class="subject-search-clear-btn" aria-label="Clear subject filter" style="display: none;">
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Subjects Container with Loading, Error and Empty states -->
+          <div class="subjects-grid" id="subjectsGridContainer" role="region" aria-live="polite">
+            <!-- Loading State Placeholder -->
+            <div class="loading-box" style="grid-column: 1 / -1;">
+              <div class="spinner" aria-hidden="true"></div>
+              <span>Loading official GATE ECE subjects...</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Planned Features / Coming Soon Section -->
+        <section aria-labelledby="featuresSectionHeading">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" id="featuresSectionHeading">
+                <i class="fa-solid fa-cubes-stacked" style="color: var(--accent-blue-light);" aria-hidden="true"></i>
+                Planned Interactive Features
+              </h2>
+              <p class="section-sub">
+                These modules are planned in our progressive roadmap and will unlock as respective API endpoints are built.
+              </p>
+            </div>
+          </div>
+
+          <div class="features-grid">
+            
+            <!-- 1. Quizzes (Active Feature) -->
+            <div class="feature-card" style="border-color: var(--accent-cyan);">
+              <div class="feature-header">
+                <div class="feature-icon-box" style="background: var(--accent-cyan-subtle); color: var(--accent-cyan);"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></div>
+                <span class="badge" style="background: var(--accent-cyan); color: var(--bg-primary); font-weight: 700; font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 4px;">Live Drill</span>
+              </div>
+              <div>
+                <h3 class="feature-title" style="color: #fff;">Subject-Wise Quizzes</h3>
+                <p class="feature-desc">Targeted drills with authentic MCQ questions, GATE negative marking, and step-by-step derivations.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btnLaunchQuizFromCard">
+                <i class="fa-solid fa-play" aria-hidden="true"></i> Start Practice Quiz
+              </button>
+            </div>
+
+            <!-- 2. Flashcards -->
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon-box"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+                <span class="feature-badge-soon">Upcoming</span>
+              </div>
+              <div>
+                <h3 class="feature-title">Flashcard Studio</h3>
+                <p class="feature-desc">Active recall concept deck with 3D flip animations and spaced-repetition retention intervals.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm btn-feature-info" data-feature-name="Flashcard Studio" data-feature-phase="Upcoming" data-feature-desc="Active recall flashcard decks with spaced-repetition intervals to reinforce high-yield formulas, device characteristics, and theorems.">
+                Learn More
+              </button>
+            </div>
+
+            <!-- 3. Mock Exams -->
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon-box"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></div>
+                <span class="feature-badge-soon">Upcoming</span>
+              </div>
+              <div>
+                <h3 class="feature-title">CBT Mock Exams</h3>
+                <p class="feature-desc">Full-length GATE practice simulation with live countdown timer, Question Palette, and negative marking.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm btn-feature-info" data-feature-name="CBT Mock Exam Centre" data-feature-phase="Upcoming" data-feature-desc="Full-length GATE computer-based test simulation with real exam timing, question palettes, and sectional score breakdowns.">
+                Learn More
+              </button>
+            </div>
+
+            <!-- 4. Learning Games -->
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon-box"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></div>
+                <span class="feature-badge-soon">Upcoming</span>
+              </div>
+              <div>
+                <h3 class="feature-title">ECE Game Arena</h3>
+                <p class="feature-desc">Fast-paced formula challenges, component matching, and circuit behavior puzzle games.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm btn-feature-info" data-feature-name="ECE Game Arena" data-feature-phase="Upcoming" data-feature-desc="Interactive educational games designed to make formula recall and circuit intuition fun and engaging.">
+                Learn More
+              </button>
+            </div>
+
+            <!-- 5. Mistake Notebook -->
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon-box"><i class="fa-solid fa-book-bookmark" aria-hidden="true"></i></div>
+                <span class="feature-badge-soon">Upcoming</span>
+              </div>
+              <div>
+                <h3 class="feature-title">Mistake Notebook</h3>
+                <p class="feature-desc">Automatically logs questions answered incorrectly so you can retry them until resolved.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm btn-feature-info" data-feature-name="Mistake Notebook" data-feature-phase="Upcoming" data-feature-desc="Personalized revision queue that tracks tricky questions, records your personal notes, and lets you re-attempt them.">
+                Learn More
+              </button>
+            </div>
+
+            <!-- 6. Formula Library -->
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon-box"><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i></div>
+                <span class="feature-badge-soon">Upcoming</span>
+              </div>
+              <div>
+                <h3 class="feature-title">Formula Library</h3>
+                <p class="feature-desc">Searchable directory of engineering formulas with variable definitions and condition constraints.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm btn-feature-info" data-feature-name="Formula Library" data-feature-phase="Upcoming" data-feature-desc="Verified mathematical formulas, variable definitions, and boundary condition requirements.">
+                Learn More
+              </button>
+            </div>
+
+            <!-- 7. Progress Analytics -->
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon-box"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div>
+                <span class="feature-badge-soon">Upcoming</span>
+              </div>
+              <div>
+                <h3 class="feature-title">Progress Analytics</h3>
+                <p class="feature-desc">Real-time calculations of questions attempted, accuracy by subject, and study streak.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm btn-feature-info" data-feature-name="Progress Analytics" data-feature-phase="Upcoming" data-feature-desc="Subject-wise accuracy breakdown, questions attempted count, speed analytics, and continuous study streaks.">
+                Learn More
+              </button>
+            </div>
+
+            <!-- 8. Revision Scheduler -->
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon-box"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
+                <span class="feature-badge-soon">Upcoming</span>
+              </div>
+              <div>
+                <h3 class="feature-title">Revision Scheduler</h3>
+                <p class="feature-desc">Spaced repetition queue organizing items into Due Today and Upcoming Review intervals.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm btn-feature-info" data-feature-name="Revision Scheduler" data-feature-phase="Upcoming" data-feature-desc="Spaced repetition engine scheduling timely revisions of past mistakes and high-yield flashcard decks.">
+                Learn More
+              </button>
+            </div>
+
+            <!-- 9. Settings -->
+            <div class="feature-card">
+              <div class="feature-header">
+                <div class="feature-icon-box"><i class="fa-solid fa-gear" aria-hidden="true"></i></div>
+                <span class="feature-badge-soon">Upcoming</span>
+              </div>
+              <div>
+                <h3 class="feature-title">Aspirant Settings</h3>
+                <p class="feature-desc">Configure display name, daily practice goals, timer preferences, and export data backups.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm btn-feature-info" data-feature-name="Aspirant Settings" data-feature-phase="Upcoming" data-feature-desc="User settings for daily target questions, preferred timer lengths, and progress backup.">
+                Learn More
+              </button>
+            </div>
+
+          </div>
+        </section>
+
+        </div> <!-- /viewDashboard -->
+
+        <!-- ====================================================================
+             SUBJECT & SYLLABUS EXPLORER VIEW
+             ==================================================================== -->
+        <div id="viewSubjects" style="display: none;">
+          <!-- 1. Subject Explorer Banner -->
+          <section class="welcome-banner" aria-labelledby="subjectsExplorerHeading">
+            <span class="welcome-badge">
+              <i class="fa-solid fa-book-open" aria-hidden="true"></i> Official GATE Curriculum
+            </span>
+            <h1 class="welcome-title" id="subjectsExplorerHeading">Subject & Syllabus Explorer</h1>
+            <p class="welcome-text">
+              Inspect comprehensive syllabus breakdowns, expected mark weightages, high-yield topic clusters, and subtopics for all 10 GATE Electronics & Communication Engineering subjects.
+            </p>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <button class="btn btn-secondary btn-sm" id="btnSubjectsBackToDashboard">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Return to Dashboard
+              </button>
+              <button class="btn btn-primary btn-sm" id="btnSubjectsGoToQuiz">
+                <i class="fa-solid fa-play" aria-hidden="true"></i> Practice Quiz Zone
+              </button>
+            </div>
+          </section>
+
+          <!-- 2. Subject Quick Tabs Bar -->
+          <section class="subject-tabs-container" aria-label="Select GATE Subject">
+            <div class="subject-tabs-scroll" id="subjectTabsContainer">
+              <!-- Dynamically populated subject tabs -->
+            </div>
+          </section>
+
+          <!-- 3. Active Subject Detailed Breakdown Container -->
+          <section id="subjectDetailContainer" aria-live="polite">
+            <!-- Dynamically populated subject details and syllabus topics -->
+          </section>
+        </div> <!-- /viewSubjects -->
+
+        <!-- QUIZ ZONE VIEW -->
+        <div id="viewQuiz" style="display: none;">
+          
+          <!-- 1. Quiz Setup & Filter Screen -->
+          <section id="quizSetupSection" class="quiz-panel" aria-labelledby="quizSetupHeading">
+            <div class="welcome-banner" style="margin-bottom: 1.5rem;">
+              <span class="welcome-badge">
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i> Subject Practice Zone
+              </span>
+              <h1 class="welcome-title" id="quizSetupHeading">Subject-Wise Quiz Drills</h1>
+              <p class="welcome-text">
+                Test your conceptual engineering mastery with authentic multiple-choice drills. Includes standard GATE marking (<strong style="color: var(--success);">+marks</strong> for correct answers, <strong style="color: var(--danger);">-1/3 negative marking</strong> for incorrect choices, 0 for skipped).
+              </p>
+            </div>
+
+            <div class="card-panel">
+              <form id="quizSetupForm" class="quiz-setup-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="quizSubjectSelect" class="form-label">
+                      <i class="fa-solid fa-book-open" aria-hidden="true"></i> Select GATE Subject:
+                    </label>
+                    <select id="quizSubjectSelect" class="form-select" required>
+                      <option value="" disabled selected>-- Choose a Subject --</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="quizDifficultySelect" class="form-label">
+                      <i class="fa-solid fa-signal" aria-hidden="true"></i> Difficulty Level:
+                    </label>
+                    <select id="quizDifficultySelect" class="form-select">
+                      <option value="">All Difficulties</option>
+                      <option value="Easy">Easy (Fundamentals)</option>
+                      <option value="Medium">Medium (Application)</option>
+                      <option value="GATE Standard">GATE Standard (Exam Level)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="quizCountSelect" class="form-label">
+                      <i class="fa-solid fa-list-ol" aria-hidden="true"></i> Drill Size:
+                    </label>
+                    <select id="quizCountSelect" class="form-select">
+                      <option value="3">3 Questions (Quick Drill)</option>
+                      <option value="5" selected>5 Questions (Standard Practice)</option>
+                      <option value="10">10 Questions (Deep Dive)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Proactive Question Availability & Selection Status -->
+                <div id="quizAvailabilityBox" style="display: none;"></div>
+
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                  <button type="submit" class="btn btn-primary" id="btnStartQuiz">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i> Start Quiz Drill
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="btnCancelQuizToDashboard">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Return to Dashboard
+                  </button>
+                </div>
+              </form>
+
+              <!-- Setup Alert / Status message -->
+              <div id="quizSetupAlert" class="quiz-alert error" style="display: none; margin-top: 1.25rem;"></div>
+            </div>
+          </section>
+
+          <!-- 2. Active Quiz Runner Screen -->
+          <section id="quizRunnerSection" class="quiz-panel" style="display: none;" aria-labelledby="quizRunnerQuestionTitle">
+            <!-- Progress & Metadata Bar -->
+            <div class="quiz-meta-bar">
+              <div class="quiz-meta-left">
+                <span class="subject-badge-pill" id="quizCurrentSubjectBadge">ECE</span>
+                <span class="quiz-difficulty-pill" id="quizCurrentDifficultyBadge">GATE Standard</span>
+                <span class="quiz-marks-pill" id="quizCurrentMarksBadge">+1 / -0.33</span>
+              </div>
+              <div class="quiz-meta-right">
+                <span class="quiz-keyboard-hint" title="Keyboard shortcuts: 1-4 or A-D to select choice, arrow keys to navigate questions">
+                  <span class="kbd-key">A-D</span> select &bull; <span class="kbd-key">&larr; &rarr;</span> nav
+                </span>
+                <span class="quiz-step-indicator" id="quizStepIndicator">Question 1 of 5</span>
+              </div>
+            </div>
+
+            <!-- Visual Progress Bar -->
+            <div class="quiz-progress-track">
+              <div class="quiz-progress-fill" id="quizProgressFill" style="width: 20%;"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="quiz-question-card">
+              <div class="quiz-topic-tag" id="quizQuestionTopic">Network Theorems</div>
+              <h2 class="quiz-question-text" id="quizRunnerQuestionTitle">Question Text</h2>
+
+              <!-- Options List -->
+              <div class="quiz-options-grid" id="quizOptionsContainer" role="radiogroup" aria-label="Question choices">
+                <!-- Dynamically rendered options -->
+              </div>
+            </div>
+
+            <!-- Quiz Runner Footer Controls -->
+            <div class="quiz-controls-bar">
+              <div class="quiz-controls-left">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnQuizPrev" disabled aria-label="Navigate to previous question">
+                  <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnQuizClear" aria-label="Clear selected option for this question">
+                  <i class="fa-solid fa-eraser" aria-hidden="true"></i> Clear Selection
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnQuizNext" aria-label="Navigate to next question">
+                  Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <span id="quizSingleQuestionHint" style="display: none; font-size: 0.8rem; color: var(--accent-cyan); align-items: center; gap: 0.35rem;">
+                  <i class="fa-solid fa-circle-info" aria-hidden="true"></i> Single-question drill &bull; Click "Submit Quiz" when finished.
+                </span>
+              </div>
+
+              <div class="quiz-controls-right">
+                <button type="button" class="btn btn-primary" id="btnQuizSubmit">
+                  <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Submit Quiz
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Quiz Results & Review Screen -->
+          <section id="quizResultsSection" class="quiz-panel" style="display: none;" aria-labelledby="quizResultsHeading">
+            <div class="quiz-results-banner">
+              <div class="quiz-results-badge">
+                <i class="fa-solid fa-award" aria-hidden="true"></i> Drill Complete
+              </div>
+              <h1 class="welcome-title" id="quizResultsHeading">Quiz Performance Report</h1>
+              <p class="welcome-text">
+                Authentic GATE evaluation with question-by-question derivations and explanations. Zero fake metrics.
+              </p>
+
+              <!-- Score Summary Grid -->
+              <div class="quiz-score-grid">
+                <div class="quiz-score-card">
+                  <div class="quiz-score-value" id="resFinalScore">0.00</div>
+                  <div class="quiz-score-label">Net Score / <span id="resTotalMarks">0.0</span> Marks</div>
+                </div>
+                <div class="quiz-score-card">
+                  <div class="quiz-score-value" id="resAccuracy">0%</div>
+                  <div class="quiz-score-label">Accuracy Rate</div>
+                </div>
+                <div class="quiz-score-card">
+                  <div class="quiz-score-value" style="color: var(--success);" id="resCorrectCount">0</div>
+                  <div class="quiz-score-label">Correct Answers</div>
+                </div>
+                <div class="quiz-score-card">
+                  <div class="quiz-score-value" style="color: var(--danger);" id="resWrongCount">0</div>
+                  <div class="quiz-score-label">Incorrect Answers</div>
+                </div>
+                <div class="quiz-score-card">
+                  <div class="quiz-score-value" style="color: var(--text-muted);" id="resSkippedCount">0</div>
+                  <div class="quiz-score-label">Skipped Questions</div>
+                </div>
+              </div>
+
+              <!-- Retake & Return Actions -->
+              <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-primary" id="btnRetakeQuiz">
+                  <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Retake This Quiz
+                </button>
+                <button type="button" class="btn btn-secondary" id="btnNewSubjectQuiz">
+                  <i class="fa-solid fa-list" aria-hidden="true"></i> Practice Another Subject
+                </button>
+                <button type="button" class="btn btn-secondary" id="btnResultsBackToDashboard">
+                  <i class="fa-solid fa-house" aria-hidden="true"></i> Return to Dashboard
+                </button>
+              </div>
+            </div>
+
+            <!-- Step-by-Step Question Derivations & Explanations -->
+            <div style="margin-top: 2rem;">
+              <h2 class="section-title">
+                <i class="fa-solid fa-book-open-reader" style="color: var(--accent-cyan);" aria-hidden="true"></i>
+                Detailed Step-by-Step Question Review & Derivations
+              </h2>
+              <p class="section-sub">
+                Review each problem, your submitted response, the authoritative correct answer, and full engineering derivations.
+              </p>
+
+              <div class="quiz-review-list" id="quizReviewListContainer">
+                <!-- Dynamically populated review cards -->
+              </div>
+            </div>
+          </section>
+
+        </div> <!-- /viewQuiz -->
+
+        <!-- ====================================================================
+             COMING SOON MODULE VIEW
+             ==================================================================== -->
+        <div id="viewComingSoon" style="display: none;">
+          <section class="coming-soon-panel" aria-labelledby="comingSoonTitle">
+            <div class="coming-soon-card">
+              <div class="coming-soon-icon-box" id="comingSoonIconBox">
+                <i class="fa-solid fa-layer-group" id="comingSoonIcon" aria-hidden="true"></i>
+              </div>
+              <span class="coming-soon-pill">Module in Development &bull; Backend API Pending</span>
+              <h1 class="coming-soon-title" id="comingSoonTitle">Module Overview</h1>
+              <p class="coming-soon-desc" id="comingSoonDesc">
+                This feature is actively planned in our progressive roadmap and will unlock as respective API endpoints are connected.
+              </p>
+
+              <div class="coming-soon-features-box">
+                <h3 class="coming-soon-features-title">Planned Learning Capabilities</h3>
+                <ul class="coming-soon-features-list" id="comingSoonFeaturesList">
+                  <!-- Dynamically populated list of planned features -->
+                </ul>
+              </div>
+
+              <div class="coming-soon-actions">
+                <button class="btn btn-primary" id="btnComingSoonToQuiz">
+                  <i class="fa-solid fa-play" aria-hidden="true"></i> Practice Live Quizzes
+                </button>
+                <button class="btn btn-secondary" id="btnComingSoonToDashboard">
+                  <i class="fa-solid fa-house" aria-hidden="true"></i> Return to Dashboard
+                </button>
+              </div>
+            </div>
+          </section>
+        </div> <!-- /viewComingSoon -->
+
+      </main>
+    </div>
+
+    <!-- Accessible Modal Dialog for Subject Details & Features -->
+    <div class="modal-overlay" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalTitle">Subject Details</h2>
+          <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close dialog">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+          <!-- Dynamic Content Loaded Here -->
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary btn-sm" id="modalOkBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Accessible Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Data Definitions -->
+  <script src="../data/syllabus.js"></script>
+  <!-- Frontend Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
